@@ -50,6 +50,41 @@ section{padding:72px 20px}
 .navy-text{color:var(--navy)}
 .big{font-size:clamp(2rem,4.5vw,3.1rem);font-weight:800;letter-spacing:-.02em}
 
+/* Disclaimer Banner */
+.disclaimer-banner{
+  background:var(--gold);
+  color:var(--navy);
+  padding:8px 16px;
+  font-size:.85rem;
+  font-weight:700;
+  text-align:center;
+  border-bottom:1px solid rgba(0,0,0,.1);
+}
+
+/* Watermark */
+.hero-watermark{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:650px;
+  max-width:85vw;
+  height:auto;
+  opacity:0.04;
+  z-index:0;
+  pointer-events:none;
+  filter:brightness(2);
+  transform:translate(-50%,-50%) perspective(1000px);
+  animation:floatRotate 22s infinite ease-in-out;
+}
+@keyframes floatRotate{
+  0%{transform:translate(-50%,-50%) perspective(1000px) rotateX(0deg) rotateY(-12deg) rotateZ(0deg);}
+  50%{transform:translate(-50%,-50%) perspective(1000px) rotateX(8deg) rotateY(12deg) rotateZ(2deg);}
+  100%{transform:translate(-50%,-50%) perspective(1000px) rotateX(0deg) rotateY(-12deg) rotateZ(0deg);}
+}
+
+/* Logo in nav */
+.brand img{height:38px;width:auto;display:block}
+
 /* Header */
 header{
   position:sticky;top:0;z-index:50;
@@ -225,12 +260,20 @@ footer a{color:#e6edf4}
 </head>
 <body>
 
+<div class="disclaimer-banner">
+  INVESTOR NOTICE: Kareem Equity is currently in its pre-launch building phase. Our primary focus is on Commodity and Stock investments prior to Land and Real Estate development.
+</div>
+
 <header>
   <div class="nav-wrap">
-    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>KAREEM EQUITY</a>
+    <a class="brand" href="#top">
+      <img src="logo.png" alt="Kareem Equity Logo">
+    </a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation">☰</button>
     <nav class="nav" id="primaryNav" aria-label="Main">
       <a href="#about">About</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#subsidiaries">Subsidiaries</a>
       <a href="#model">Salary Mortgage</a>
       <a href="#locations">Locations</a>
       <a href="#calculator">Estimator</a>
@@ -243,13 +286,64 @@ footer a{color:#e6edf4}
 <main id="top">
 
   <section class="hero">
+    <img src="logo.png" alt="" class="hero-watermark" aria-hidden="true">
     <div class="container">
       <p class="eyebrow" style="color:var(--gold)">Real Estate · Land Development · Construction · International Partnerships</p>
-      <h1 class="big">Find the Gap. Fill It Profitably.</h1>
+      <h1 class="big">Strategic Equity</h1>
       <p class="lead">Kareem Equity develops affordable, salary-backed homes along Nigeria's fastest-growing corridors — so salary earners can own a home without losing the security of their salary.</p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="#calculator">Try the Mortgage Estimator</a>
         <a class="btn btn-ghost" href="#contact">Talk to Our Team</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" class="gold-section">
+    <div class="container">
+      <p class="eyebrow">Growth Plan</p>
+      <h2 class="big navy-text">Strategic Roadmap &amp; Phases</h2>
+      <p class="lead">Our phased roll-out minimizes risk and establishes solid cash flow prior to full-scale development.</p>
+      <div class="timeline" style="margin-top:28px">
+        <div class="card phase reveal">
+          <div class="phase-label">Phase 1 (Pre-Launch &amp; Foundation)</div>
+          <h3>Commodities &amp; Stocks</h3>
+          <p>Building high-velocity liquid capital through targeted commodity trade and stock market investments to fund acquisition and operational runway.</p>
+        </div>
+        <div class="card phase reveal">
+          <div class="phase-label">Phase 2 (Growth &amp; Securitization)</div>
+          <h3>Land Acquisition</h3>
+          <p>Identifying, securing, and perfecting titles along the Sokoto–Badagry Highway and prime growth corridors across Northern/Western Nigeria.</p>
+        </div>
+        <div class="card phase reveal">
+          <div class="phase-label">Phase 3 (Scale &amp; Delivery)</div>
+          <h3>Real Estate &amp; Construction</h3>
+          <p>Rolling out salary-backed residential housing projects in partnership with regional mortgage lenders and commercial banks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="subsidiaries">
+    <div class="container">
+      <p class="eyebrow">Corporate Structure</p>
+      <h2 class="big navy-text">Our Subsidiaries</h2>
+      <p class="lead">Kareem Equity operates a diverse portfolio of specialized companies dedicated to construction, property, and investor relations.</p>
+      <div class="grid" style="margin-top:28px">
+        <div class="card reveal">
+          <span class="icon" aria-hidden="true">🏗️</span>
+          <h3>Kareem Construction</h3>
+          <p>Handling civil engineering, infrastructure development, building design, and site execution with rigorous quality control.</p>
+        </div>
+        <div class="card reveal">
+          <span class="icon" aria-hidden="true">🏢</span>
+          <h3>Kareem Real Estate</h3>
+          <p>Managing property development, land banking, estate layout planning, title perfection, and long-term asset management.</p>
+        </div>
+        <div class="card reveal">
+          <span class="icon" aria-hidden="true">🤝</span>
+          <h3>Kareem Connect</h3>
+          <p>Driving institutional partnerships, bank MOUs, international investor relations, and mortgage off-take networks.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -503,6 +597,8 @@ footer a{color:#e6edf4}
     </div>
     <div class="footer-links">
       <a href="#about">About</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#subsidiaries">Subsidiaries</a>
       <a href="#model">Salary Mortgage</a>
       <a href="#locations">Locations</a>
       <a href="#calculator">Estimator</a>
