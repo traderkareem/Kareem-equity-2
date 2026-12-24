@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kareem Equity | Find the Gap. Fill It Profitably.</title>
+    <style>
+        :root { --navy: #001f3f; --gold: #ffd700; --emerald: #50c878; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; color: #333; }
+        header { background: var(--navy); color: white; padding: 1rem; display: flex; justify-content: space-between; }
+        .hero { background: linear-gradient(rgba(0,31,63,0.9), rgba(0,31,63,0.9)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80'); padding: 100px 20px; text-align: center; color: white; }
+        .calculator { background: #f4f4f4; padding: 40px; text-align: center; }
+        input { padding: 10px; margin: 5px; width: 200px; }
+        button { padding: 10px 20px; background: var(--gold); border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header><h1>KAREEM EQUITY</h1><nav>Menu</nav></header>
+    <section class="hero">
+        <h1>Find the Gap. Fill It Profitably.</h1>
+        <p>Premium Real Estate & Salary-Backed Mortgage Solutions.</p>
+    </section>
+    <section class="calculator">
+        <h2>Mortgage Estimator</h2>
+        <input type="number" id="salary" placeholder="Monthly Salary (₦)">
+        <input type="number" id="downpayment" placeholder="Down Payment (₦)">
+        <input type="number" id="years" placeholder="Tenure (Years)">
+        <button onclick="calculate()">Calculate</button>
+        <div id="result"></div>
+    </section>
+    <script>
+        function calculate() {
+            const salary = document.getElementById('salary').value;
+            const years = document.getElementById('years').value;
+            const monthlyPayment = (salary * 0.3).toFixed(2);
+            document.getElementById('result').innerHTML = `<h3>Estimated Monthly Affordability: ₦${monthlyPayment}</h3>`;
+        }
+    </script>
+</body>
+</html>
