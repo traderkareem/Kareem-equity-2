@@ -1,40 +1,694 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kareem Equity | Find the Gap. Fill It Profitably.</title>
-    <style>
-        :root { --navy: #001f3f; --gold: #ffd700; --emerald: #50c878; }
-        body { font-family: 'Segoe UI', sans-serif; margin: 0; color: #333; }
-        header { background: var(--navy); color: white; padding: 1rem; display: flex; justify-content: space-between; }
-        .hero { background: linear-gradient(rgba(0,31,63,0.9), rgba(0,31,63,0.9)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80'); padding: 100px 20px; text-align: center; color: white; }
-        .calculator { background: #f4f4f4; padding: 40px; text-align: center; }
-        input { padding: 10px; margin: 5px; width: 200px; }
-        button { padding: 10px 20px; background: var(--gold); border: none; cursor: pointer; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kareem Equity - real estate development in Nigeria. Salary-backed homeownership along growth corridors. Find the Gap. Fill It Profitably.">
+<title>Kareem Equity | Find the Gap. Fill It Profitably.</title>
+<style>
+:root{
+  --navy:#001f3f;
+  --navy-2:#0a2a4a;
+  --gold:#d4af37;
+  --gold-light:#f4d98a;
+  --emerald:#2e9e63;
+  --white:#ffffff;
+  --offwhite:#f7f8fa;
+  --ink:#1b2430;
+  --muted:#5b6b7c;
+  --line:rgba(255,255,255,.14);
+  --radius:14px;
+  --shadow:0 10px 30px rgba(0,0,0,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.65;
+}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em}
+p{margin:0 0 1em}
+a{color:inherit}
+img{max-width:100%}
+section{padding:72px 20px}
+.container{max-width:1080px;margin:0 auto}
+.eyebrow{
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  font-size:.75rem;
+  font-weight:700;
+  color:var(--gold);
+  margin:0 0 .6em;
+}
+.lead{font-size:1.1rem;color:var(--muted)}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.gold{color:var(--gold)}
+.navy-text{color:var(--navy)}
+.big{font-size:clamp(2rem,4.5vw,3.1rem);font-weight:800;letter-spacing:-.02em}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(0,31,63,.96);
+  backdrop-filter:blur(8px);
+  color:#fff;
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.12em;font-size:1rem;text-decoration:none;color:#fff}
+.brand .dot{width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.2)}
+.nav{display:flex;align-items:center;gap:22px;font-size:.92rem}
+.nav a{text-decoration:none;color:#dfe7ef;padding:4px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-bottom-color:var(--gold);color:#fff}
+.nav .btn-nav{background:var(--gold);color:var(--navy)!important;padding:9px 16px;border-radius:999px;font-weight:700;border:0}
+.nav .btn-nav:hover{background:var(--gold-light)}
+.nav-toggle{
+  display:none;background:transparent;border:1px solid var(--line);color:#fff;
+  font-size:1.2rem;line-height:1;padding:8px 12px;border-radius:8px;cursor:pointer;
+}
+
+/* Hero */
+.hero{
+  position:relative;
+  color:#fff;
+  background:
+    linear-gradient(rgba(0,31,63,.92),rgba(0,31,63,.92)),
+    url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat,
+    var(--navy);
+  padding:110px 20px 120px;
+  text-align:center;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:120px;
+  background:linear-gradient(to bottom,transparent,rgba(0,31,63,.55));
+}
+.hero .container{position:relative;z-index:1}
+.hero h1{max-width:900px;margin:0 auto 16px}
+.hero p.lead{max-width:720px;margin:0 auto 28px;color:#c9d6e2}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;
+  text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:1rem;
+}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Cards */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{
+  border:1px solid rgba(0,0,0,.08);
+  border-radius:var(--radius);
+  background:#fff;
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+.card h3{margin-top:0}
+.card .icon{font-size:1.6rem;display:block;margin-bottom:10px}
+.navy-section{background:var(--navy);color:#fff}
+.navy-section .lead{color:#b9c8d6}
+.navy-section .card{background:rgba(255,255,255,.05);border:1px solid var(--line);box-shadow:none}
+.navy-section .card h3{color:#fff}
+.gold-section{background:linear-gradient(180deg,#faf6ea,#f4ecd6)}
+
+/* Stats */
+.stats{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:8px}
+.stat{text-align:center}
+.stat .num{font-size:2rem;font-weight:800;color:var(--navy)}
+.stat .lbl{font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+
+/* Calculator */
+.calc-wrap{
+  background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:18px;padding:28px;
+  box-shadow:var(--shadow);max-width:760px;margin:0 auto;
+}
+.calc-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:700;font-size:.9rem}
+.field input,.field select{
+  padding:12px 14px;border-radius:10px;border:1px solid #c9d2db;font-size:1rem;
+  font-family:inherit;background:#fbfcfe;color:var(--ink);
+}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.result-box{
+  margin-top:20px;padding:20px;border-radius:12px;background:#f2f8f4;border:1px solid #bfe0cb;
+}
+.result-box .amount{font-size:1.6rem;font-weight:800;color:#1c5c37}
+.result-box .note{font-size:.9rem;color:#3b5a46}
+.result-box .muted{color:#4d6456;font-size:.85rem}
+.calc-disclaimer{font-size:.8rem;color:var(--muted);margin-top:14px}
+
+/* Table */
+.table-wrap{overflow-x:auto;margin:0 auto;max-width:900px}
+table{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--shadow);border-radius:12px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #e7ebf0;font-size:.95rem}
+thead th{background:var(--navy);color:#fff;font-weight:700}
+tbody tr:nth-child(even){background:#f7f9fb}
+tbody tr:last-child td{border-bottom:0}
+
+/* Timeline */
+.timeline{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.phase{border-top:4px solid var(--gold)}
+.phase:nth-child(2){border-top-color:var(--emerald)}
+.phase:nth-child(3){border-top-color:#8aa0b4}
+.phase .phase-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--gold);margin-bottom:6px}
+
+/* FAQ */
+details{
+  background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:16px 18px;margin-bottom:12px;
+  box-shadow:0 4px 14px rgba(0,0,0,.05);
+}
+details[open]{border-color:rgba(212,175,55,.7)}
+summary{cursor:pointer;font-weight:700;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;color:var(--muted)}
+
+/* Contact form */
+.form-wrap{max-width:620px;margin:0 auto;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.form-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.form-grid .full{grid-column:1/-1}
+.form-grid label{font-weight:700;font-size:.9rem;display:block;margin-bottom:6px}
+.form-grid input,.form-grid textarea{
+  width:100%;padding:12px 14px;border-radius:10px;border:1px solid #c9d2db;
+  font-size:1rem;font-family:inherit;background:#fbfcfe;color:var(--ink);
+}
+.form-grid input:focus,.form-grid textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.form-grid textarea{min-height:110px;resize:vertical}
+.error{color:#b3261e;font-size:.85rem;min-height:1.1em;display:block}
+.invalid{border-color:#b3261e!important;outline:2px solid rgba(179,38,30,.25)}
+.success{
+  margin-top:16px;padding:16px;border-radius:12px;background:#f2f8f4;border:1px solid #bfe0cb;color:#1c5c37;font-weight:600;
+}
+.privacy{font-size:.8rem;color:var(--muted);margin-top:10px}
+
+/* Footer */
+footer{background:var(--navy);color:#b9c8d6;padding:44px 20px;font-size:.9rem}
+footer a{color:#e6edf4}
+.footer-inner{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+.footer-links{display:flex;flex-wrap:wrap;gap:16px}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* Responsive nav */
+@media (max-width:820px){
+  .nav-toggle{display:block}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:rgba(0,31,63,.98);
+    border-bottom:1px solid var(--line);
+    padding:8px 20px 18px;
+    display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:12px 0;border:0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .nav .btn-nav{margin-top:10px;text-align:center}
+  .nav-wrap{position:relative}
+  section{padding:56px 18px}
+  .hero{padding:80px 18px 90px}
+}
+</style>
 </head>
 <body>
-    <header><h1>KAREEM EQUITY</h1><nav>Menu</nav></header>
-    <section class="hero">
-        <h1>Find the Gap. Fill It Profitably.</h1>
-        <p>Premium Real Estate & Salary-Backed Mortgage Solutions.</p>
-    </section>
-    <section class="calculator">
-        <h2>Mortgage Estimator</h2>
-        <input type="number" id="salary" placeholder="Monthly Salary (₦)">
-        <input type="number" id="downpayment" placeholder="Down Payment (₦)">
-        <input type="number" id="years" placeholder="Tenure (Years)">
-        <button onclick="calculate()">Calculate</button>
-        <div id="result"></div>
-    </section>
-    <script>
-        function calculate() {
-            const salary = document.getElementById('salary').value;
-            const years = document.getElementById('years').value;
-            const monthlyPayment = (salary * 0.3).toFixed(2);
-            document.getElementById('result').innerHTML = `<h3>Estimated Monthly Affordability: ₦${monthlyPayment}</h3>`;
+
+<header>
+  <div class="nav-wrap">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>KAREEM EQUITY</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation">☰</button>
+    <nav class="nav" id="primaryNav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#model">Salary Mortgage</a>
+      <a href="#locations">Locations</a>
+      <a href="#calculator">Estimator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="btn-nav">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow" style="color:var(--gold)">Real Estate · Land Development · Construction · International Partnerships</p>
+      <h1 class="big">Find the Gap. Fill It Profitably.</h1>
+      <p class="lead">Kareem Equity develops affordable, salary-backed homes along Nigeria's fastest-growing corridors — so salary earners can own a home without losing the security of their salary.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#calculator">Try the Mortgage Estimator</a>
+        <a class="btn btn-ghost" href="#contact">Talk to Our Team</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <p class="eyebrow">About</p>
+      <h2 class="big navy-text">Who We Are</h2>
+      <p class="lead">Kareem Equity is a real estate development firm built on one simple principle: the best deals are the ones the market is missing. Most developers chase luxury in Lagos and Abuja. We focus on the gap in between — quality homes that salary earners can actually afford and actually own.</p>
+      <div class="grid" style="margin-top:28px">
+        <div class="card reveal">
+          <span class="icon" aria-hidden="true">🎯</span>
+          <h3>Our Principle</h3>
+          <p>Find the Gap. Fill It Profitably. We study the market, identify where supply is missing, and build exactly that — at a price buyers can sustain.</p>
+        </div>
+        <div class="card reveal">
+          <span class="icon" aria-hidden="true">🏗️</span>
+          <h3>What We Do</h3>
+          <p>We cover the full chain: land identification, title due diligence, construction, handover, and post-sale support for owners and partners.</p>
+        </div>
+        <div class="card reveal">
+          <span class="icon" aria-hidden="true">🤝</span>
+          <h3>Our Model</h3>
+          <p>We work with partner banks and employers so that homeownership is financed through structured salary deductions, with off-take agreements agreed before construction starts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision" class="navy-section" style="padding-top:72px;padding-bottom:72px">
+    <div class="container">
+      <div class="grid">
+        <div class="card reveal">
+          <span class="icon" aria-hidden="true">🔭</span>
+          <h3>Vision</h3>
+          <p>A Nigeria where a salaried worker can own a home — not just rent one — and where infrastructure growth creates real opportunity for ordinary people, not only for insiders.</p>
+        </div>
+        <div class="card reveal">
+          <span class="icon" aria-hidden="true">🎯</span>
+          <h3>Mission</h3>
+          <p>Deliver well-located, affordable homes with transparent titles and reliable construction, while earning a fair return for investors and partners along the way.</p>
+        </div>
+      </div>
+      <div class="stats" style="margin-top:40px">
+        <div class="stat"><div class="num">3</div><div class="lbl">Year Roadmap</div></div>
+        <div class="stat"><div class="num">1</div><div class="lbl">First-Mover Corridor</div></div>
+        <div class="stat"><div class="num">100%</div><div class="lbl">Title Before Construction</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="divisions">
+    <div class="container">
+      <p class="eyebrow">Business Divisions</p>
+      <h2 class="big navy-text">What We Operate</h2>
+      <div class="grid" style="margin-top:28px">
+        <div class="card reveal"><span class="icon" aria-hidden="true">🏢</span><h3>Real Estate Development</h3><p>Planning and building residential projects for salary earners and growing families.</p></div>
+        <div class="card reveal"><span class="icon" aria-hidden="true">🌾</span><h3>Land Development</h3><p>Acquiring, clearing, servicing, and developing plots with proper access, drainage, and title documentation.</p></div>
+        <div class="card reveal"><span class="icon" aria-hidden="true">🔨</span><h3>Building Construction</h3><p>Executing construction to a defined specification, with quality checks and a clear handover process.</p></div>
+        <div class="card reveal"><span class="icon" aria-hidden="true">🌍</span><h3>International Partnerships</h3><p>Working with international suppliers, investors, and partners to bring products, funding, and know-how into Nigeria.</p></div>
+        <div class="card reveal"><span class="icon" aria-hidden="true">💳</span><h3>Salary-Backed Homeownership</h3><p>Partnering with banks and employers so buyers repay through structured salary deductions over a defined tenure.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="model" class="gold-section">
+    <div class="container">
+      <p class="eyebrow">The Salary-Mortgage Model</p>
+      <h2 class="big navy-text">How It Works</h2>
+      <p class="lead">A simple, bank-led flow designed to reduce risk for everyone: the buyer, the employer, the bank, and Kareem Equity.</p>
+      <div class="grid" style="margin-top:28px">
+        <div class="card reveal"><span class="icon" aria-hidden="true">1️⃣</span><h3>Buyer &amp; Bank Agree</h3><p>The buyer applies through a partner bank. The bank assesses income, savings history, and repayment capacity before any commitment.</p></div>
+        <div class="card reveal"><span class="icon" aria-hidden="true">2️⃣</span><h3>Employer Confirms Payroll</h3><p>The employer confirms the salary and the agreed deduction arrangement. This gives the bank a predictable monthly cash flow.</p></div>
+        <div class="card reveal"><span class="icon" aria-hidden="true">3️⃣</span><h3>Off-Take Before Construction</h3><p>Before building starts, demand is confirmed through off-take agreements. This reduces the risk of building units nobody will buy.</p></div>
+        <div class="card reveal"><span class="icon" aria-hidden="true">4️⃣</span><h3>Construction &amp; Handover</h3><p>Kareem Equity builds to specification. The bank releases funds in stages against verified progress, and the buyer takes ownership on handover.</p></div>
+        <div class="card reveal"><span class="icon" aria-hidden="true">5️⃣</span><h3>Structured Repayment</h3><p>The buyer repays through payroll deductions over an agreed tenure, with the bank holding the security. Clear terms protect both sides.</p></div>
+      </div>
+      <p class="muted" style="margin-top:22px"><strong>Compliance note:</strong> every arrangement must be documented and reviewed by a Nigerian lawyer and the relevant bank. Requirements vary by bank and by project. This website describes the intended model, not a guarantee of financing or approval.</p>
+    </div>
+  </section>
+
+  <section id="locations">
+    <div class="container">
+      <p class="eyebrow">Nigeria First-Mover Strategy</p>
+      <h2 class="big navy-text">Where We Start</h2>
+      <p class="lead">We compare growth corridors on land cost, infrastructure progress, and salary-earner density. Our first focus is the Niger–Kebbi–Sokoto corridor, driven by the Sokoto–Badagry Superhighway axis.</p>
+      <div class="table-wrap" style="margin-top:24px">
+        <table>
+          <thead>
+            <tr><th>Corridor</th><th>Why It Matters</th><th>What to Verify</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Sokoto–Badagry Highway axis</strong></td><td>Emerging corridor with relatively affordable land and improving access.</td><td>Land titles, road status, water/electricity, actual plot prices.</td></tr>
+            <tr><td>Ogun–Lagos belt (Agbara / Sagamu)</td><td>Dense industrial and population base; strong employer presence.</td><td>Congestion, development levies, comparable sales.</td></tr>
+            <tr><td>Ibeju-Lekki / Epe</td><td>High growth and infrastructure attention, but higher land costs.</td><td>Title perfection, access roads, utility costs.</td></tr>
+            <tr><td>Abuja satellites (Kuje / Karu / Gwagwalada)</td><td>Capital-region demand and institutional buyers.</td><td>Land use / allocation status, servicing, competition.</td></tr>
+            <tr><td>Ibadan</td><td>Large population and lower land costs; strong local demand.</td><td>Infrastructure gaps, zoning, existing stock.</td></tr>
+            <tr><td>Port Harcourt outskirts</td><td>Industrial energy economy and regional demand.</td><td>Flood risk, drainage, access, land status.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:16px">Prices and infrastructure details are starting points for due diligence, not quotes. All site-specific figures must be confirmed with local agents, surveyors, and authorities before any purchase.</p>
+    </div>
+  </section>
+
+  <section id="partnerships" class="navy-section">
+    <div class="container">
+      <p class="eyebrow" style="color:var(--gold)">International Partnerships</p>
+      <h2 class="big">Partners, Not Just Promises</h2>
+      <p class="lead">International partners can supply what the Nigerian market often lacks: construction materials, equipment, technical standards, and patient capital.</p>
+      <div class="grid" style="margin-top:28px">
+        <div class="card reveal"><span class="icon" aria-hidden="true">🏭</span><h3>Suppliers &amp; Manufacturers</h3><p>Materials, appliances, and building products with clear specifications and reliable delivery.</p></div>
+        <div class="card reveal"><span class="icon" aria-hidden="true">🏦</span><h3>Institutional &amp; Impact Capital</h3><p>Funding partners aligned with affordable housing and job creation, subject to proper due diligence and terms.</p></div>
+        <div class="card reveal"><span class="icon" aria-hidden="true">📐</span><h3>Technical &amp; Design Partners</h3><p>Architects, engineers, and construction standards that improve quality and reduce risk.</p></div>
+        <div class="card reveal"><span class="icon" aria-hidden="true">🌐</span><h3>Employer &amp; Bank Networks</h3><p>Access to payroll-linked financing arrangements through verified employers and banking partners.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="container">
+      <p class="eyebrow">Interactive Tool</p>
+      <h2 class="big navy-text">Mortgage Estimator</h2>
+      <p class="lead">Enter your monthly salary, the down payment you can put forward, and your preferred tenure. This is an affordability guide, not a loan offer.</p>
+      <div class="calc-wrap" style="margin-top:24px">
+        <div class="calc-grid">
+          <div class="field">
+            <label for="salary">Monthly Salary (₦)</label>
+            <input type="number" id="salary" min="10000" step="1000" placeholder="e.g. 250000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="downpayment">Down Payment (₦)</label>
+            <input type="number" id="downpayment" min="0" step="100000" placeholder="e.g. 1500000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="years">Tenure (Years)</label>
+            <select id="years">
+              <option value="5">5 years</option>
+              <option value="10">10 years</option>
+              <option value="15" selected>15 years</option>
+              <option value="20">20 years</option>
+              <option value="25">25 years</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:18px">
+          <button class="btn btn-gold" id="calcBtn" type="button">Estimate My Affordable Payment</button>
+        </div>
+        <div class="result-box" id="result" role="status" aria-live="polite">
+          <div class="amount" id="resultAmount">₦0</div>
+          <div class="note" id="resultNote">Enter your details and press the button to see a rough estimate.</div>
+          <div class="muted" id="resultExtra" style="margin-top:8px"></div>
+        </div>
+        <p class="calc-disclaimer">This is an illustrative estimate only. It is not a mortgage offer, a guarantee of approval, or financial advice. Actual payments depend on the bank's terms, interest rate, fees, insurance, and the final property price.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="offwhite-bg" style="background:var(--offwhite)">
+    <div class="container">
+      <p class="eyebrow">Questions</p>
+      <h2 class="big navy-text">Frequently Asked Questions</h2>
+      <div style="margin-top:24px">
+        <details>
+          <summary>Is this a mortgage offer or a loan?</summary>
+          <p>No. This site explains Kareem Equity's intended business model. Any actual financing must come from a licensed bank or lender and must be approved under that lender's own rules.</p>
+        </details>
+        <details>
+          <summary>How does the salary deduction work?</summary>
+          <p>Under the intended model, a partner bank and employer agree on a structured deduction from the buyer's salary. The exact arrangement, terms, and protections are set in written agreements between the parties.</p>
+        </details>
+        <details>
+          <summary>What about land titles?</summary>
+          <p>We prioritise clean title and proper documentation before construction. Titles must be verified by qualified professionals and reviewed by a Nigerian lawyer. No project should be built on unclear or unverified land.</p>
+        </details>
+        <details>
+          <summary>Are the financial figures in your business plan guaranteed?</summary>
+          <p>No. All revenue, margin, and timeline figures are estimates based on market assumptions. They are not promises of profit or returns.</p>
+        </details>
+        <details>
+          <summary>How can I partner or buy a home?</summary>
+          <p>Use the contact form below. Our team will review your enquiry and follow up with the appropriate next step.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h2 class="big navy-text">Talk To Our Team</h2>
+      <p class="lead">Tell us whether you are a buyer, employer, bank, investor, or partner. We will respond with the right information.</p>
+      <div class="form-wrap" style="margin-top:24px">
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="full">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" placeholder="Your full name">
+              <span class="error" id="nameError"></span>
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+              <span class="error" id="emailError"></span>
+            </div>
+            <div>
+              <label for="phone">Phone / WhatsApp (optional)</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+234...">
+              <span class="error" id="phoneError"></span>
+            </div>
+            <div class="full">
+              <label for="interest">I am interested in</label>
+              <select id="interest" name="interest">
+                <option value="buyer">Buying a home</option>
+                <option value="employer">Employer partnership</option>
+                <option value="bank">Bank / lender partnership</option>
+                <option value="investor">Investment</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us a little about what you need."></textarea>
+              <span class="error" id="messageError"></span>
+            </div>
+          </div>
+          <div style="margin-top:18px">
+            <button class="btn btn-gold" type="submit">Send Enquiry</button>
+          </div>
+          <div class="success" id="formSuccess" role="status" hidden>Thank you. Your enquiry has been received and our team will follow up.</div>
+          <p class="privacy">This form validates your input in your browser. It does not process payments or provide legal or financial advice. Please do not send sensitive documents until our team confirms a secure channel.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="navy-section" style="padding-top:56px;padding-bottom:56px">
+    <div class="container center">
+      <h2 class="big" style="font-size:clamp(1.5rem,3vw,2.2rem)">Find the Gap. Fill It Profitably.</h2>
+      <p class="lead" style="margin:0 auto">Kareem Equity — building a path to homeownership along Nigeria's growth corridors.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div style="color:#fff;font-weight:800;letter-spacing:.12em;margin-bottom:6px">KAREEM EQUITY</div>
+      <div>Real Estate · Land Development · Construction · International Partnerships</div>
+    </div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#model">Salary Mortgage</a>
+      <a href="#locations">Locations</a>
+      <a href="#calculator">Estimator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="container" style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:.8rem">
+    © 2026 Kareem Equity. Private &amp; confidential business information. All figures and timelines on this site are estimates unless clearly stated otherwise. Financing is subject to bank approval and legal review.
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Mobile navigation */
+  var toggle = document.getElementById("navToggle");
+  var nav = document.getElementById("primaryNav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function(){
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.addEventListener("click", function(e){
+      if (e.target.tagName === "A" && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    });
+  }
+
+  /* Scroll reveal */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
         }
-    </script>
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ observer.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("visible"); });
+  }
+
+  /* Mortgage estimator */
+  var salaryInput = document.getElementById("salary");
+  var downInput = document.getElementById("downpayment");
+  var yearsSelect = document.getElementById("years");
+  var calcBtn = document.getElementById("calcBtn");
+  var resultAmount = document.getElementById("resultAmount");
+  var resultNote = document.getElementById("resultNote");
+  var resultExtra = document.getElementById("resultExtra");
+
+  function naira(value){
+    return "₦" + value.toLocaleString("en-NG", { maximumFractionDigits: 0 });
+  }
+
+  function calculate(){
+    var salary = parseFloat(salaryInput.value);
+    var down = parseFloat(downInput.value) || 0;
+    var years = parseInt(yearsSelect.value, 10);
+
+    if (!isFinite(salary) || salary <= 0) {
+      resultAmount.textContent = "—";
+      resultNote.textContent = "Please enter a monthly salary greater than zero.";
+      resultExtra.textContent = "";
+      return;
+    }
+
+    var maxPayment = salary * 0.3;
+    var downValid = down >= 0;
+    if (!downValid) {
+      resultAmount.textContent = "—";
+      resultNote.textContent = "Down payment cannot be negative. Please enter zero or a positive amount.";
+      resultExtra.textContent = "";
+      return;
+    }
+
+    // Illustrative property value implied by the down payment and payment capacity.
+    // Payment is treated as a monthly affordability cap over the chosen tenure.
+    var months = years * 12;
+    var principalEstimate = maxPayment * months;
+    var totalAvailable = principalEstimate + down;
+
+    resultAmount.textContent = naira(maxPayment);
+    resultNote.textContent = "Rough monthly payment you can sustain (about 30% of salary). Use this only as a starting guide.";
+    resultExtra.textContent =
+      "Down payment: " + naira(down) +
+      " · Tenure: " + years + " years" +
+      " · Illustrative property value range: " + naira(principalEstimate) + " – " + naira(totalAvailable);
+  }
+
+  if (calcBtn) {
+    calcBtn.addEventListener("click", calculate);
+  }
+  [salaryInput, downInput, yearsSelect].forEach(function(el){
+    if (el) el.addEventListener("input", calculate);
+    if (el) el.addEventListener("change", calculate);
+  });
+
+  /* Contact form validation */
+  var form = document.getElementById("contactForm");
+  if (form) {
+    var fields = {
+      name: { el: document.getElementById("name"), err: document.getElementById("nameError") },
+      email: { el: document.getElementById("email"), err: document.getElementById("emailError") },
+      phone: { el: document.getElementById("phone"), err: document.getElementById("phoneError") },
+      message: { el: document.getElementById("message"), err: document.getElementById("messageError") }
+    };
+
+    function setError(key, message){
+      var f = fields[key];
+      if (!f) return;
+      f.err.textContent = message || "";
+      if (message) { f.el.classList.add("invalid"); } else { f.el.classList.remove("invalid"); }
+    }
+
+    function validate(){
+      var ok = true;
+      var name = (fields.name.el.value || "").trim();
+      var email = (fields.email.el.value || "").trim();
+      var phone = (fields.phone.el.value || "").trim();
+      var message = (fields.message.el.value || "").trim();
+
+      if (name.length < 2) {
+        setError("name", "Please enter your full name (at least 2 characters).");
+        ok = false;
+      } else { setError("name", ""); }
+
+      var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      if (!emailPattern.test(email)) {
+        setError("email", "Please enter a valid email address.");
+        ok = false;
+      } else { setError("email", ""); }
+
+      if (phone !== "" && !/^\+?[0-9\s\-()]{7,20}$/.test(phone)) {
+        setError("phone", "Please enter a valid phone number, or leave this blank.");
+        ok = false;
+      } else { setError("phone", ""); }
+
+      if (message.length < 10) {
+        setError("message", "Please write a short message (at least 10 characters).");
+        ok = false;
+      } else { setError("message", ""); }
+
+      return ok;
+    }
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var success = document.getElementById("formSuccess");
+      if (success) success.hidden = true;
+
+      if (!validate()) {
+        var firstInvalid = form.querySelector(".invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      // Demo success state. Connect a real endpoint (Formspree, Netlify Forms, etc.)
+      // before collecting live submissions.
+      if (success) { success.hidden = false; }
+      form.reset();
+      ["name","email","phone","message"].forEach(function(k){ setError(k, ""); });
+    });
+
+    ["name","email","phone","message"].forEach(function(k){
+      if (fields[k].el) {
+        fields[k].el.addEventListener("input", function(){
+          if (fields[k].el.classList.contains("invalid")) setError(k, "");
+        });
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
